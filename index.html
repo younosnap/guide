@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>유앤오스냅 상품 안내</title>
+<style>
+/*
+  Three things this page could be:
+  1. A darkroom contact sheet index — matte black ground with numbered white frame strips.
+  2. A woven linen swatch binder — warm taupe fabric ground with stitched tabbed cards.
+  3. An editorial wedding lookbook / monograph printed on warm archival cotton paper (#FAF9F4).
+
+  Chosen: #3 — 유앤오스냅의 시그니처 배경(#FAF9F4)에 흑백 필름 사진(베일)과 얇은 잉크선(#1A1917 / #E0DCD2),
+  여백만으로 리듬을 잡는 웨딩 스냅 모노그래프. 박스형 카드나 장식 없이 선과 글자, 실제 필름 무드로 구성.
+*/
+:root{
+  --bg:#FAF9F4;
+  --surface:#F4F2EB;
+  --ink:#1A1917;
+  --body:#3B3732;
+  --sub:#666159;
+  --line:#DFDBD0;
+  --line-strong:#1A1917;
+  --accent:#1A1917;
+  --accent-ink:#FAF9F4;
+  --danger-soft:#5E574E;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;}
+body{
+  font-family:"Pretendard",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+
+.mono{font-family:"JetBrains Mono",monospace;}
+.serif-en{font-family:"Bodoni Moda",Georgia,serif;}
+.serif-ko{font-family:"Hahmlet",Georgia,serif;}
+
+.wrap{
+  width:100%;
+  max-width:960px;
+  margin:0 auto;
+  padding:0 22px;
+}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 22px;
+  max-width:960px;
+  margin:0 auto;
+}
+.topbar-logo{height:24px;display:block;width:auto;}
+.topbar-nav{display:flex;gap:18px;align-items:center;}
+.topbar-nav a{
+  font-size:13px;
+  color:var(--sub);
+  text-decoration:none;
+  padding:6px 0;
+  transition:color .15s;
+}
+.topbar-nav a:hover{color:var(--ink);}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  width:100%;
+  height:min(74vw, 520px);
+  min-height:340px;
+  background:#111;
+  overflow:hidden;
+}
+.hero img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 42%;
+  display:block;
+  filter:brightness(.76) contrast(1.04);
+}
+.hero-scrim{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(16,16,15,.18) 0%, rgba(16,16,15,.12) 45%, rgba(16,16,15,.62) 100%);
+}
+.hero-copy{
+  position:absolute;
+  inset:0;
+  max-width:960px;
+  margin:0 auto;
+  padding:28px 24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  color:#F5F3EE;
+}
+.hero-title{
+  font-family:"Bodoni Moda",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(40px, 8vw, 68px);
+  letter-spacing:.08em;
+  line-height:1.05;
+}
+.hero-sub{
+  margin-top:8px;
+  font-family:"Bodoni Moda",Georgia,serif;
+  font-size:clamp(14px, 2.5vw, 18px);
+  letter-spacing:.34em;
+  color:rgba(245,243,238,.88);
+}
+.hero-meta{
+  margin-top:18px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  font-size:13px;
+  color:rgba(245,243,238,.9);
+  letter-spacing:-.01em;
+}
+
+/* ---------- Intro Strip ---------- */
+.intro-strip{
+  border-bottom:1px solid var(--line);
+  padding:28px 0;
+}
+.intro-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+.intro-lead{
+  font-size:16px;
+  line-height:1.68;
+  color:var(--body);
+  word-break:keep-all;
+}
+.intro-facts{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:12px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.fact-k{font-size:12px;color:var(--sub);margin-bottom:2px;}
+.fact-v{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+
+/* ---------- Section ---------- */
+section.block{
+  padding:52px 0;
+  border-bottom:1px solid var(--line);
+}
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:16px;
+  border-bottom:1.5px solid var(--line-strong);
+}
+.sec-title{
+  font-family:"Bodoni Moda",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(30px, 5.5vw, 42px);
+  letter-spacing:-.01em;
+  line-height:1.05;
+  color:var(--ink);
+}
+.sec-title-ko{
+  font-family:"Pretendard",sans-serif;
+  font-weight:600;
+  font-size:24px;
+  letter-spacing:-.02em;
+}
+.sec-note{
+  font-size:12.5px;
+  color:var(--sub);
+  white-space:nowrap;
+}
+.sec-desc{
+  margin-top:12px;
+  font-size:14.5px;
+  color:var(--sub);
+  word-break:keep-all;
+}
+
+/* ---------- Lineup Tabs ---------- */
+.lineup-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin-top:24px;
+  border-bottom:1px solid var(--line);
+}
+.tab-btn{
+  appearance:none;
+  background:none;
+  border:none;
+  border-bottom:2px solid transparent;
+  padding:14px 8px;
+  min-height:48px;
+  cursor:pointer;
+  text-align:center;
+  color:var(--sub);
+  font-family:"Pretendard",sans-serif;
+  font-size:15px;
+  transition:color .15s, border-color .15s;
+}
+.tab-btn .tab-en{
+  font-family:"Bodoni Moda",Georgia,serif;
+  font-size:20px;
+  letter-spacing:.01em;
+  margin-right:6px;
+}
+.tab-btn.active{
+  color:var(--ink);
+  font-weight:600;
+  border-bottom-color:var(--ink);
+}
+
+.lineup-panel{display:none;}
+.lineup-panel.active{display:block;}
+
+/* ---------- Product Rows ---------- */
+.prod-row{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  gap:16px 24px;
+  padding:28px 0;
+  border-bottom:1px solid var(--line);
+  align-items:start;
+}
+.prod-row:last-child{border-bottom:none;}
+.prod-name-line{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px 12px;
+}
+.prod-name{
+  font-family:"Bodoni Moda",Georgia,serif;
+  font-size:32px;
+  font-weight:400;
+  line-height:1.1;
+  color:var(--ink);
+}
+.prod-tag{
+  font-size:13px;
+  color:var(--sub);
+  letter-spacing:-.01em;
+}
+.prod-badge{
+  display:inline-block;
+  font-size:11.5px;
+  color:var(--ink);
+  border:1px solid var(--line-strong);
+  padding:2px 7px;
+  line-height:1.35;
+}
+.prod-specs{
+  margin-top:12px;
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font-size:14.5px;
+  color:var(--body);
+  word-break:keep-all;
+}
+.prod-specs li.add{
+  color:var(--body);
+  font-weight:400;
+}
+.prod-price-col{
+  text-align:right;
+  min-width:104px;
+}
+.prod-price{
+  font-size:21px;
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:-.02em;
+  white-space:nowrap;
+}
+.prod-deposit{
+  margin-top:4px;
+  font-size:13px;
+  color:var(--sub);
+  white-space:nowrap;
+}
+.prod-pick{
+  margin-top:12px;
+  appearance:none;
+  background:none;
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+  font-family:"Pretendard",sans-serif;
+  font-size:12.5px;
+  padding:0 12px;
+  min-height:36px;
+  cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.prod-pick:hover,.prod-pick:active{
+  background:var(--ink);
+  color:var(--bg);
+}
+
+.vat-footnote{
+  margin-top:14px;
+  font-size:12.5px;
+  color:var(--sub);
+  line-height:1.6;
+  word-break:keep-all;
+}
+
+/* ---------- Analog Notice (quiet footnote) ---------- */
+.notice-sheet{
+  margin-top:20px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:13.5px;
+  line-height:1.68;
+  color:var(--sub);
+  word-break:keep-all;
+}
+.notice-sheet strong{
+  color:var(--body);
+  font-weight:600;
+}
+
+/* ---------- Benefit Calculator ---------- */
+.calc-layout{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  margin-top:24px;
+}
+.calc-group-label{
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:10px;
+}
+.calc-products{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:8px;
+}
+.cp-btn{
+  appearance:none;
+  background:transparent;
+  border:1px solid var(--line);
+  padding:12px;
+  min-height:56px;
+  text-align:left;
+  cursor:pointer;
+  color:var(--body);
+  font-family:"Pretendard",sans-serif;
+  transition:border-color .15s, background .15s, color .15s;
+}
+.cp-btn .cp-line{display:block;font-size:11.5px;color:var(--sub);}
+.cp-btn .cp-name{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-top:1px;}
+.cp-btn .cp-pr{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;}
+.cp-btn.active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--bg);
+}
+.cp-btn.active .cp-line,
+.cp-btn.active .cp-name,
+.cp-btn.active .cp-pr{color:var(--bg);}
+.cp-btn.active .cp-line,
+.cp-btn.active .cp-pr{opacity:.82;}
+
+.disc-list{
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid var(--line);
+}
+.disc-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 4px;
+  min-height:58px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  user-select:none;
+  transition:background .12s;
+}
+.disc-row:active{background:var(--surface);}
+.disc-left{display:flex;align-items:flex-start;gap:12px;min-width:0;}
+.disc-check{
+  width:20px;
+  height:20px;
+  margin-top:2px;
+  border:1.5px solid var(--ink);
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  color:var(--bg);
+  font-size:13px;
+  line-height:1;
+}
+.disc-row.on .disc-check{
+  background:var(--ink);
+}
+.disc-name{font-size:15px;font-weight:500;color:var(--ink);}
+.disc-cond{font-size:12.5px;color:var(--sub);margin-top:2px;word-break:keep-all;}
+.disc-amt{font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;}
+
+.calc-receipt{
+  background:var(--surface);
+  padding:24px 20px;
+  border-top:1.5px solid var(--ink);
+  border-bottom:1.5px solid var(--ink);
+}
+.rc-title{
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.rc-rows{padding:14px 0;display:flex;flex-direction:column;gap:8px;}
+.rc-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:14.5px;
+  color:var(--body);
+}
+.rc-row.total{
+  margin-top:6px;
+  padding-top:14px;
+  border-top:1px solid var(--ink);
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink);
+}
+.rc-split{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px dashed rgba(26,25,23,.25);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13.5px;
+  color:var(--sub);
+}
+.rc-split strong{color:var(--ink);font-weight:600;}
+.rc-note{
+  margin-top:12px;
+  font-size:12px;
+  color:var(--sub);
+  line-height:1.55;
+  word-break:keep-all;
+}
+
+/* ---------- Zero-won Partner Calculator ---------- */
+.zero-box{
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+.zero-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+}
+.zero-label{
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+}
+.zero-tag{
+  font-size:11.5px;
+  color:var(--sub);
+}
+.zero-stepper-row{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.zero-stepper{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--line-strong);
+  background:var(--bg);
+}
+.zero-step-btn{
+  appearance:none;
+  background:none;
+  border:none;
+  width:40px;
+  height:40px;
+  font-size:18px;
+  color:var(--ink);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.zero-step-btn:active{background:var(--surface);}
+.zero-count{
+  min-width:56px;
+  text-align:center;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--ink);
+}
+.zero-fill-btn{
+  appearance:none;
+  background:var(--ink);
+  color:var(--bg);
+  border:1px solid var(--ink);
+  padding:0 14px;
+  min-height:40px;
+  font-family:"Pretendard",sans-serif;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.zero-fill-btn:active{opacity:.82;}
+.zero-result{
+  margin-top:10px;
+  font-size:13px;
+  color:var(--body);
+  line-height:1.55;
+  word-break:keep-all;
+}
+.zero-result strong{color:var(--ink);font-weight:700;}
+.zero-progress{
+  margin-top:8px;
+  height:3px;
+  background:var(--line);
+  overflow:hidden;
+}
+.zero-progress-fill{
+  height:100%;
+  width:0%;
+  background:var(--ink);
+  transition:width .22s ease;
+}
+.rc-zero-badge{
+  display:inline-block;
+  margin-left:6px;
+  font-size:11.5px;
+  font-weight:600;
+  padding:2px 6px;
+  background:var(--ink);
+  color:var(--bg);
+  vertical-align:middle;
+}
+
+/* ---------- Info Rows ---------- */
+.info-list{margin-top:18px;border-top:1px solid var(--line);}
+.info-row{
+  display:grid;
+  grid-template-columns:116px minmax(0, 1fr);
+  gap:10px 18px;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14.5px;
+}
+.info-k{color:var(--sub);font-weight:500;}
+.info-v{color:var(--body);word-break:keep-all;line-height:1.6;}
+.info-v strong{color:var(--ink);font-weight:600;}
+.hall-line{display:block;margin-top:3px;}
+.hall-line:first-child{margin-top:0;}
+
+/* ---------- FAQ ---------- */
+.faq-list{margin-top:18px;border-top:1px solid var(--line);}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;
+  appearance:none;
+  background:none;
+  border:none;
+  padding:18px 2px;
+  min-height:54px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  text-align:left;
+  cursor:pointer;
+  font-family:"Pretendard",sans-serif;
+  font-size:15px;
+  font-weight:500;
+  color:var(--ink);
+  word-break:keep-all;
+}
+.faq-plus{
+  font-size:20px;
+  font-weight:300;
+  color:var(--sub);
+  flex-shrink:0;
+  transition:transform .18s;
+}
+.faq-item.open .faq-plus{transform:rotate(45deg);}
+.faq-a{
+  display:none;
+  padding:0 2px 18px;
+  font-size:14px;
+  line-height:1.72;
+  color:var(--body);
+  word-break:keep-all;
+}
+.faq-item.open .faq-a{display:block;}
+
+/* ---------- Process ---------- */
+.steps{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+  border-top:1px solid var(--line);
+}
+.step{
+  display:grid;
+  grid-template-columns:44px minmax(0, 1fr);
+  gap:14px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.step-no{
+  font-family:"JetBrains Mono",monospace;
+  font-size:13px;
+  color:var(--sub);
+}
+.step-t{font-size:15.5px;font-weight:600;color:var(--ink);}
+.step-d{margin-top:4px;font-size:13.5px;color:var(--sub);line-height:1.6;word-break:keep-all;}
+.step-d a{color:var(--ink);text-underline-offset:3px;}
+
+.footer{
+  padding:40px 0 28px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  font-size:12.5px;
+  color:var(--sub);
+}
+.footer-links{display:flex;flex-wrap:wrap;gap:14px;}
+.footer-links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+
+/* ---------- Sticky Bottom CTA ---------- */
+.cta-bar{
+  position:fixed;
+  left:0;right:0;bottom:0;
+  background:rgba(250,249,244,.96);
+  border-top:1px solid var(--line);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  z-index:20;
+}
+.cta-inner{
+  max-width:960px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1.6fr;
+  gap:10px;
+}
+.cta-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  text-decoration:none;
+  font-size:14.5px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  border:1px solid var(--ink);
+  transition:opacity .15s;
+}
+.cta-btn:active{opacity:.78;}
+.cta-sub{background:transparent;color:var(--ink);}
+.cta-main{background:var(--ink);color:var(--bg);}
+
+/* ---------- Wide (Tablet / Desktop View-Only Link) ---------- */
+@media (min-width: 760px){
+  .wrap,.topbar,.hero-copy{padding-left:36px;padding-right:36px;}
+  .intro-grid{
+    grid-template-columns:1.2fr 1fr;
+    gap:36px;
+    align-items:center;
+  }
+  .intro-facts{padding-top:0;border-top:none;border-left:1px solid var(--line);padding-left:32px;}
+  .calc-layout{
+    grid-template-columns:1.25fr 0.85fr;
+    gap:36px;
+    align-items:start;
+  }
+  .calc-products{grid-template-columns:repeat(3, minmax(0, 1fr));}
+  .calc-receipt{position:sticky;top:24px;}
+  .steps{grid-template-columns:repeat(4, minmax(0, 1fr));gap:20px;border-top:none;}
+  .step{grid-template-columns:1fr;gap:8px;border-top:1px solid var(--line);border-bottom:none;padding:18px 0 0;}
+  .info-row{grid-template-columns:150px minmax(0, 1fr);}
+  .cta-bar{padding:12px 36px calc(12px + env(safe-area-inset-bottom));}
+  .cta-inner{display:flex;justify-content:flex-end;gap:12px;}
+  .cta-btn{padding:0 30px;min-width:168px;}
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Hahmlet:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="유앤오스냅 상품 안내">
+<meta property="og:description" content="상품 구성과 금액, 할인 혜택을 바로 확인하세요.">
+<meta property="og:image" content="https://younosnap.github.io/guide/hero-veil.jpg">
+<meta property="og:url" content="https://younosnap.github.io/guide/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="topbar">
+  <img class="topbar-logo" src="logo.png" alt="YOU &amp; O">
+  <nav class="topbar-nav">
+    <a href="#lineup">상품</a>
+    <a href="#calculator">혜택 계산</a>
+    <a href="#info">안내</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <img src="hero-veil.jpg" alt="YOU &amp; O analog wedding film mood">
+  <div class="hero-scrim"></div>
+  <div class="hero-copy">
+    <h1 class="hero-title">YOU &amp; O</h1>
+    <p class="hero-sub">Wedding snap</p>
+    <div class="hero-meta">
+      <span>본식스냅 전문 유앤오스냅</span>
+    </div>
+  </div>
+</div>
+
+<div class="intro-strip">
+  <div class="wrap intro-grid">
+    <p class="intro-lead">
+      유앤오스냅입니다.<br>
+      상품 구성과 금액, 할인 혜택을 바로 확인하세요.
+    </p>
+    <div class="intro-facts">
+      <div>
+        <div class="fact-k">촬영 경력</div>
+        <div class="fact-v">8년 차</div>
+      </div>
+      <div>
+        <div class="fact-k">누적 촬영</div>
+        <div class="fact-v">500쌍+</div>
+      </div>
+      <div>
+        <div class="fact-k">경상권 출장비</div>
+        <div class="fact-v">27년 무료</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- Lineup -->
+  <section class="block" id="lineup">
+    <div class="sec-head">
+      <h2 class="sec-title">Lineup</h2>
+      <span class="sec-note">* VAT 포함 금액입니다.</span>
+    </div>
+    <p class="sec-desc"><strong>공통 촬영 범위</strong> · 식전 ~ 신부대기실 ~ 본식 ~ 원판<br>Analog는 2027년 6월 예식부터 촬영 가능하며, 기존 예약 고객님도 계약 변경 가능합니다.</p>
+
+    <div class="lineup-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="moments" role="tab" aria-selected="true">
+        <span class="tab-en">Moments</span>데이터형
+      </button>
+      <button type="button" class="tab-btn" data-tab="collection" role="tab" aria-selected="false">
+        <span class="tab-en">Collection</span>앨범형
+      </button>
+    </div>
+
+    <div class="lineup-panel active" id="panel-moments" role="tabpanel">
+      <article class="prod-row">
+        <div>
+          <div class="prod-name-line">
+            <h3 class="prod-name">Light</h3>
+            <span class="prod-tag">Sub Snap · 타업체 메인 있을 시</span>
+          </div>
+          <ul class="prod-specs">
+            <li>대표작가 1인 · 서브스냅</li>
+            <li>원본 JPG 전체 · 보정본 20장 · 작가셀렉 미리보기 5장</li>
+          </ul>
+        </div>
+        <div class="prod-price-col">
+          <div class="prod-price">40만 원</div>
+          <div class="prod-deposit">계약금 20만 원</div>
+          <button type="button" class="prod-pick" data-pick="m-light">할인 계산</button>
+        </div>
+      </article>
+
+      <article class="prod-row">
+        <div>
+          <div class="prod-name-line">
+            <h3 class="prod-name">Classic</h3>
+            <span class="prod-tag">Camera Only · 메인 본식스냅</span>
+          </div>
+          <ul class="prod-specs">
+            <li>대표작가 1인 · 메인 본식스냅</li>
+            <li>원본 JPG 전체 · 보정본 40장 · 작가셀렉 미리보기 5장</li>
+          </ul>
+        </div>
+        <div class="prod-price-col">
+          <div class="prod-price">70만 원</div>
+          <div class="prod-deposit">계약금 35만 원</div>
+          <button type="button" class="prod-pick" data-pick="m-classic">할인 계산</button>
+        </div>
+      </article>
+
+      <article class="prod-row">
+        <div>
+          <div class="prod-name-line">
+            <h3 class="prod-name">Analog</h3>
+            <span class="prod-badge">2027.06~</span>
+            <span class="prod-tag">Camera + old iphone + mirrorless</span>
+          </div>
+          <ul class="prod-specs">
+            <li>대표작가 1인 + 아내 작가 (2인 촬영)</li>
+            <li>메인) 원본 JPG 전체 · 보정본 40장 · 작가셀렉 미리보기 5장</li>
+            <li class="add">서브) 원본 300장 내외 · 작가픽 셀렉보정본 10장 · 감사카드 1장</li>
+          </ul>
+        </div>
+        <div class="prod-price-col">
+          <div class="prod-price">85만 원</div>
+          <div class="prod-deposit">계약금 40만 원</div>
+          <button type="button" class="prod-pick" data-pick="m-analog">할인 계산</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="lineup-panel" id="panel-collection" role="tabpanel">
+      <article class="prod-row">
+        <div>
+          <div class="prod-name-line">
+            <h3 class="prod-name">Classic</h3>
+            <span class="prod-tag">Album · Camera Only</span>
+          </div>
+          <ul class="prod-specs">
+            <li>대표작가 1인 · 메인 본식스냅</li>
+            <li>원본 JPG 전체 · 보정본 50장 · 작가셀렉 미리보기 5장</li>
+            <li>부부용 40P 앨범 1권, 양가 부모님용 40P 미니북 2권</li>
+          </ul>
+        </div>
+        <div class="prod-price-col">
+          <div class="prod-price">95만 원</div>
+          <div class="prod-deposit">계약금 45만 원</div>
+          <button type="button" class="prod-pick" data-pick="c-classic">할인 계산</button>
+        </div>
+      </article>
+
+      <article class="prod-row">
+        <div>
+          <div class="prod-name-line">
+            <h3 class="prod-name">Analog</h3>
+            <span class="prod-badge">2027.06~</span>
+            <span class="prod-tag">Album · Camera + old iphone + mirrorless</span>
+          </div>
+          <ul class="prod-specs">
+            <li>대표작가 1인 + 아내 작가 (2인 촬영)</li>
+            <li>메인) 원본 JPG 전체 · 보정본 50장 · 작가셀렉 미리보기 5장</li>
+            <li class="add">서브) 원본 300장 내외 · 작가픽 셀렉보정본 10장 · 감사카드 1장</li>
+            <li>부부용 40P 앨범 1권, 양가 부모님용 40P 미니북 2권</li>
+          </ul>
+        </div>
+        <div class="prod-price-col">
+          <div class="prod-price">110만 원</div>
+          <div class="prod-deposit">계약금 55만 원</div>
+          <button type="button" class="prod-pick" data-pick="c-analog">할인 계산</button>
+        </div>
+      </article>
+    </div>
+
+    <p class="vat-footnote">
+      계약금은 <strong>상품 정가 기준</strong>이며, 모든 할인은 최종 잔금에서 차감됩니다.
+    </p>
+
+    <div class="notice-sheet">
+      <strong>Analog 안내</strong><br>
+      본 상품은 유앤오스냅 [Analog Moment, Analog Collection] 계약 시 연계되는 상품이며, 별도의 아이폰스냅은 촬영하지 않습니다.
+    </div>
+  </section>
+
+  <!-- Benefit Calculator -->
+  <section class="block" id="calculator">
+    <div class="sec-head">
+      <h2 class="sec-title">Benefit</h2>
+      <span class="sec-note">중복 할인 · 최종 잔금 차감</span>
+    </div>
+    <p class="sec-desc">원하는 상품과 적용 가능한 혜택을 누르면 실결제 금액과 잔금을 바로 계산합니다.</p>
+
+    <div class="calc-layout">
+      <div>
+        <div class="calc-group-label">1. 상품 선택</div>
+        <div class="calc-products" id="calc-products">
+          <button type="button" class="cp-btn" data-id="m-light">
+            <span class="cp-line">Moments</span>
+            <span class="cp-name">Light</span>
+            <span class="cp-pr">40만 원</span>
+          </button>
+          <button type="button" class="cp-btn active" data-id="m-classic">
+            <span class="cp-line">Moments</span>
+            <span class="cp-name">Classic</span>
+            <span class="cp-pr">70만 원</span>
+          </button>
+          <button type="button" class="cp-btn" data-id="m-analog">
+            <span class="cp-line">Moments</span>
+            <span class="cp-name">Analog</span>
+            <span class="cp-pr">85만 원</span>
+          </button>
+          <button type="button" class="cp-btn" data-id="c-classic">
+            <span class="cp-line">Collection</span>
+            <span class="cp-name">Classic</span>
+            <span class="cp-pr">95만 원</span>
+          </button>
+          <button type="button" class="cp-btn" data-id="c-analog">
+            <span class="cp-line">Collection</span>
+            <span class="cp-name">Analog</span>
+            <span class="cp-pr">110만 원</span>
+          </button>
+        </div>
+
+        <div class="calc-group-label" style="margin-top:26px;">2. 할인 혜택 선택</div>
+        <div class="disc-list" id="disc-list">
+          <div class="disc-row" data-key="partner" data-amt="50000" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="disc-left">
+              <div class="disc-check" aria-hidden="true"></div>
+              <div>
+                <div class="disc-name">짝꿍할인 1회</div>
+                <div class="disc-cond">짝꿍 계약 건수만큼 누적 할인 · 2027년 3월 계약까지만 유효</div>
+              </div>
+            </div>
+            <div class="disc-amt">-5만 원</div>
+          </div>
+
+          <div class="disc-row" data-key="contract_review" data-amt="30000" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="disc-left">
+              <div class="disc-check" aria-hidden="true"></div>
+              <div>
+                <div class="disc-name">계약 후기</div>
+                <div class="disc-cond">계약 후 2주 이내 블로그 계약 후기 작성 · 링크 공유</div>
+              </div>
+            </div>
+            <div class="disc-amt">-3만 원</div>
+          </div>
+
+          <div class="disc-row" data-key="shoot_review" data-amt="20000" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="disc-left">
+              <div class="disc-check" aria-hidden="true"></div>
+              <div>
+                <div class="disc-name">촬영 후기</div>
+                <div class="disc-cond">작가픽 미리보기 공유 후 1달 이내 블로그 촬영 후기 작성 · 링크 공유</div>
+              </div>
+            </div>
+            <div class="disc-amt">-2만 원</div>
+          </div>
+
+          <div class="disc-row" data-key="portrait" data-amt="50000" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="disc-left">
+              <div class="disc-check" aria-hidden="true"></div>
+              <div>
+                <div class="disc-name">초상권 활용 동의</div>
+                <div class="disc-cond">유앤오스냅 SNS·포트폴리오 활용 동의</div>
+              </div>
+            </div>
+            <div class="disc-amt">-5만 원</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="calc-receipt" aria-live="polite">
+        <div class="rc-title" id="rc-product-name">Moments · Classic</div>
+        <div class="rc-rows">
+          <div class="rc-row">
+            <span>상품 정가 (VAT 포함)</span>
+            <span id="rc-list">700,000원</span>
+          </div>
+          <div class="rc-row">
+            <span>선택 할인</span>
+            <span id="rc-disc">0원</span>
+          </div>
+          <div class="rc-row total">
+            <span>최종 실결제</span>
+            <span id="rc-final">700,000원</span>
+          </div>
+        </div>
+        <div class="rc-split">
+          <div class="rc-row">
+            <span>계약금 (상품 정가 기준)</span>
+            <strong id="rc-deposit">350,000원</strong>
+          </div>
+          <div class="rc-row">
+            <span>예상 잔금 (할인 차감)</span>
+            <strong id="rc-balance">350,000원</strong>
+          </div>
+        </div>
+
+        <div class="zero-box">
+          <div class="zero-head">
+            <span class="zero-label">짝꿍 0원 계산기</span>
+            <span class="zero-tag">건당 -5만 원 · 27.03까지</span>
+          </div>
+          <div class="zero-stepper-row">
+            <div class="zero-stepper" aria-label="짝꿍 계약 건수 조절">
+              <button type="button" class="zero-step-btn" id="partner-minus" aria-label="짝꿍 1건 빼기">−</button>
+              <span class="zero-count" id="partner-count">0명</span>
+              <button type="button" class="zero-step-btn" id="partner-plus" aria-label="짝꿍 1건 추가">+</button>
+            </div>
+            <button type="button" class="zero-fill-btn" id="zero-fill-btn">0원으로 맞추기</button>
+          </div>
+          <div class="zero-progress" aria-hidden="true">
+            <div class="zero-progress-fill" id="zero-progress-fill"></div>
+          </div>
+          <p class="zero-result" id="zero-result"></p>
+        </div>
+
+        <p class="rc-note">
+          무제한 짝꿍할인은 짝꿍 계약 건수만큼 누적 할인되며, <strong>2027년 3월 계약까지만 유효</strong>합니다.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Area & Details -->
+  <section class="block" id="info">
+    <div class="sec-head">
+      <h2 class="sec-title">Guide</h2>
+      <span class="sec-note">촬영 지역 · 추가 안내</span>
+    </div>
+
+    <div class="info-list">
+      <div class="info-row">
+        <div class="info-k">활동 지역</div>
+        <div class="info-v">
+          울산 · 대구 · 경산 · 부산<br>
+          <strong>2027년까지 경상권 출장비 무료</strong>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-k">식전 · 원판</div>
+        <div class="info-v"><strong>식전 / 원판 촬영 추가금 없음</strong></div>
+      </div>
+      <div class="info-row">
+        <div class="info-k">피로연 촬영</div>
+        <div class="info-v">피로연(2부) 촬영 추가금 <strong>10만 원</strong> (20분 기준)</div>
+      </div>
+      <div class="info-row">
+        <div class="info-k">성수기 안내</div>
+        <div class="info-v">봄(3~5월), 가을(9~11월) 주말 예식은 조기 마감되니 일정이 정해지시면 빠르게 문의해 주세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="sec-head">
+      <h2 class="sec-title">FAQ</h2>
+      <span class="sec-note">자주 묻는 질문</span>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>Analog는 언제부터 촬영 가능한가요?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          Analog(2인 촬영) 상품은 <strong>2027년 6월 예식부터</strong> 촬영 가능합니다. 2027년 5월 이전 예식은 기존 1인 촬영 라인업(Light · Classic)으로 잔여 일정에 한해 예약하실 수 있습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>기존 예약 고객인데 Analog로 계약 변경할 수 있나요?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          네, 기존 고객님도 계약 변경 가능합니다. 다만 대표작가 + 아내 작가 2인 동행 일정이라 해당 날짜의 촬영 가능 여부 확인이 필요합니다. 카카오톡 채널로 성함과 예식일을 알려주시면 바로 확인해 드리겠습니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>타 업체 아이폰스냅과 함께 예약해도 되나요?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          Light · Classic(1인 촬영)은 타 업체 아이폰스냅과 중복 진행이 가능합니다. 다만 Analog는 2인 동행 촬영으로 동선과 결과물이 겹쳐 별도의 아이폰스냅과 중복 예약이 어렵습니다. (DVD · 서브스냅은 가능합니다.)
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>계약금과 할인은 어떻게 정산되나요?</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          계약금은 상품 정가 기준으로 먼저 입금해 주시고, 짝꿍·후기·초상권 할인은 모두 최종 잔금에서 차감됩니다. 무제한 짝꿍할인은 짝꿍 계약 건수만큼 적용되며 2027년 3월 계약까지만 유효합니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="block" id="process" style="border-bottom:none;padding-bottom:36px;">
+    <div class="sec-head">
+      <h2 class="sec-title">Booking</h2>
+      <span class="sec-note">예약 진행 순서</span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-no">01</span>
+        <div>
+          <div class="step-t">일정 문의</div>
+          <div class="step-d">예식일 · 시간 · 웨딩홀(지역)을 카카오톡 채널로 보내주시면 가능 여부를 바로 확인합니다.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-no">02</span>
+        <div>
+          <div class="step-t">전자계약서 작성</div>
+          <div class="step-d">일정 가능 안내와 함께 전달드리는 전자계약서를 작성해 제출해 주세요.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-no">03</span>
+        <div>
+          <div class="step-t">계약금 입금</div>
+          <div class="step-d">계약금(상품 정가 기준) 입금 확인 후 예약이 확정되며 짝꿍 코드가 발급됩니다.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-no">04</span>
+        <div>
+          <div class="step-t">본식 촬영 · 보정</div>
+          <div class="step-d">예식 전 최종 안내를 드리고 촬영 후 원본 JPG 전체와 보정본을 전달합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="https://www.instagram.com/youno.snap/" target="_blank" rel="noopener noreferrer">Instagram @youno.snap</a>
+        <a href="https://pf.kakao.com/_WZWNX" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
+        <a href="https://m.blog.naver.com/younosnap/224500139488" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+      </div>
+      <div>YOU &amp; O SNAP · 유앤오스냅</div>
+    </footer>
+  </section>
+
+</main>
+
+<div class="cta-bar">
+  <div class="cta-inner">
+    <a class="cta-btn cta-sub" href="https://www.instagram.com/youno.snap/" target="_blank" rel="noopener noreferrer">포트폴리오</a>
+    <a class="cta-btn cta-main" href="https://pf.kakao.com/_WZWNX" target="_blank" rel="noopener noreferrer">카카오톡 일정 문의</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const PRODUCTS = {
+    "m-light":   { label: "Moments · Light",    price: 400000,  deposit: 200000 },
+    "m-classic": { label: "Moments · Classic",  price: 700000,  deposit: 350000 },
+    "m-analog":  { label: "Moments · Analog",   price: 850000,  deposit: 400000 },
+    "c-classic": { label: "Collection · Classic", price: 950000,  deposit: 450000 },
+    "c-analog":  { label: "Collection · Analog",  price: 1100000, deposit: 550000 }
+  };
+
+  const fmt = n => n.toLocaleString("ko-KR") + "원";
+
+  let selectedId = "m-classic";
+  let partnerCount = 0;
+  const selectedDisc = new Set();
+
+  // Lineup Tabs
+  const tabs = document.querySelectorAll(".tab-btn");
+  tabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabs.forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      const target = btn.dataset.tab;
+      document.querySelectorAll(".lineup-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + target);
+      });
+    });
+  });
+
+  // Calculator
+  const PARTNER_UNIT = 50000;
+  const cpBtns = document.querySelectorAll(".cp-btn");
+  const discRows = document.querySelectorAll(".disc-row");
+  const partnerRow = document.querySelector('.disc-row[data-key="partner"]');
+  const elName = document.getElementById("rc-product-name");
+  const elList = document.getElementById("rc-list");
+  const elDisc = document.getElementById("rc-disc");
+  const elFinal = document.getElementById("rc-final");
+  const elDeposit = document.getElementById("rc-deposit");
+  const elBalance = document.getElementById("rc-balance");
+  const elPartnerCount = document.getElementById("partner-count");
+  const elZeroResult = document.getElementById("zero-result");
+  const elZeroFill = document.getElementById("zero-progress-fill");
+  const btnMinus = document.getElementById("partner-minus");
+  const btnPlus = document.getElementById("partner-plus");
+  const btnZeroFill = document.getElementById("zero-fill-btn");
+
+  function syncPartnerRow(){
+    const on = partnerCount > 0;
+    if (on) selectedDisc.add("partner"); else selectedDisc.delete("partner");
+    partnerRow.classList.toggle("on", on);
+    partnerRow.setAttribute("aria-checked", on ? "true" : "false");
+    partnerRow.querySelector(".disc-check").textContent = on ? "✓" : "";
+  }
+
+  function renderCalc(){
+    const prod = PRODUCTS[selectedId];
+    let otherDisc = 0;
+    discRows.forEach(r => {
+      if (r.dataset.key !== "partner" && selectedDisc.has(r.dataset.key)) {
+        otherDisc += Number(r.dataset.amt);
+      }
+    });
+    const partnerDisc = partnerCount * PARTNER_UNIT;
+    const rawDisc = otherDisc + partnerDisc;
+    const afterOther = Math.max(0, prod.price - otherDisc);
+    const neededForZero = Math.ceil(afterOther / PARTNER_UNIT);
+    const remainingToZero = Math.max(0, neededForZero - partnerCount);
+
+    const cappedFinal = Math.max(0, prod.price - rawDisc);
+    const effectiveDisc = prod.price - cappedFinal;
+    const balanceAmt = cappedFinal - prod.deposit;
+
+    elName.textContent = prod.label;
+    elList.textContent = fmt(prod.price);
+    elDisc.textContent = effectiveDisc > 0 ? "-" + fmt(effectiveDisc) : "0원";
+    if (cappedFinal === 0) {
+      elFinal.innerHTML = '0원<span class="rc-zero-badge">0원 달성</span>';
+    } else {
+      elFinal.textContent = fmt(cappedFinal);
+    }
+    elDeposit.textContent = fmt(prod.deposit);
+    elBalance.textContent = balanceAmt < 0
+      ? "0원 (별도 정산 " + fmt(Math.abs(balanceAmt)) + ")"
+      : fmt(balanceAmt);
+
+    elPartnerCount.textContent = partnerCount + "명";
+    const pct = neededForZero === 0 ? 100 : Math.min(100, Math.round((partnerCount / neededForZero) * 100));
+    elZeroFill.style.width = pct + "%";
+
+    if (remainingToZero === 0) {
+      elZeroResult.innerHTML =
+        '<strong>실결제 0원 달성!</strong> (짝꿍 ' + neededForZero + '명 기준 · 정가 전액 할인)';
+    } else {
+      elZeroResult.innerHTML =
+        '0원까지 짝꿍 <strong>' + remainingToZero + '명</strong> 더 필요 ' +
+        '(총 ' + neededForZero + '명 · 남은 ' + fmt(afterOther) + ' 기준)';
+    }
+
+    cpBtns.forEach(b => b.classList.toggle("active", b.dataset.id === selectedId));
+  }
+
+  cpBtns.forEach(b => {
+    b.addEventListener("click", () => {
+      selectedId = b.dataset.id;
+      renderCalc();
+    });
+  });
+
+  document.querySelectorAll(".prod-pick").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedId = btn.dataset.pick;
+      renderCalc();
+      document.getElementById("calculator").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  function toggleDisc(row){
+    const key = row.dataset.key;
+    if (key === "partner") {
+      partnerCount = partnerCount > 0 ? 0 : 1;
+      syncPartnerRow();
+      renderCalc();
+      return;
+    }
+    const on = !selectedDisc.has(key);
+    if (on) selectedDisc.add(key); else selectedDisc.delete(key);
+    row.classList.toggle("on", on);
+    row.setAttribute("aria-checked", on ? "true" : "false");
+    row.querySelector(".disc-check").textContent = on ? "✓" : "";
+    renderCalc();
+  }
+
+  discRows.forEach(row => {
+    row.addEventListener("click", () => toggleDisc(row));
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleDisc(row);
+      }
+    });
+  });
+
+  btnMinus.addEventListener("click", () => {
+    partnerCount = Math.max(0, partnerCount - 1);
+    syncPartnerRow();
+    renderCalc();
+  });
+  btnPlus.addEventListener("click", () => {
+    partnerCount = Math.min(30, partnerCount + 1);
+    syncPartnerRow();
+    renderCalc();
+  });
+  btnZeroFill.addEventListener("click", () => {
+    const prod = PRODUCTS[selectedId];
+    let otherDisc = 0;
+    discRows.forEach(r => {
+      if (r.dataset.key !== "partner" && selectedDisc.has(r.dataset.key)) {
+        otherDisc += Number(r.dataset.amt);
+      }
+    });
+    const afterOther = Math.max(0, prod.price - otherDisc);
+    partnerCount = Math.ceil(afterOther / PARTNER_UNIT);
+    syncPartnerRow();
+    renderCalc();
+  });
+
+  // FAQ
+  document.querySelectorAll(".faq-q").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      const open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  renderCalc();
+})();
+</script>
+</body>
+</html>
